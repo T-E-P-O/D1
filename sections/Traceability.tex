@@ -48,7 +48,7 @@ RNF-06 & UC-13, UC-14 & US-14, US-15 & AC-US14-02, AC-US15-01/03 & MU-Fig.5 & AI
 RNF-07 & --- & --- & --- & MU-Fig.1, MU-Fig.11 & Compatibilità e responsività; verificata anche sui layout, non solo sui mockup. \\
 RNF-08 & --- & --- & --- & MU-Fig.1--11 & Accessibilità WCAG 2.1 AA; verificata anche sui flussi UF-01--UF-05. \\
 RNF-09 & --- & --- & --- & --- & Documentazione OpenAPI consultabile in modo interattivo e architettura modulare; non applicabile ai mockup. \\
-RNF-10 & UC-09 & US-10 & AC-US10-03 & MU-Fig.6 & Snapshot e revisione dei dati; copertura parziale nel prototipo (è registrato lo scenario, non la revisione del catalogo), da completare nel D2. \\
+RNF-10 & UC-09 & US-10 & AC-US10-03 & MU-Fig.6 & Snapshot parziale: il run registra \texttt{snapshotId} = \texttt{scenarioId}; la revisione immutabile del catalogo non è memorizzata ed è un debito della roadmap (M1/T3). \\
 RNF-11 & UC-01--UC-15 & US-01--US-17 & AC di US-01--US-17 & MU-Fig.1--11 & Usabilità del percorso decisionale; verificata con UF-01--UF-05. Soglia temporale da concordare (CH-TEPO-11). \\
 RNF-12 & UC-01, UC-02, UC-03, UC-08 & US-17 & AC-US17-01/02/03 & MU-Fig.1--11 & Trasparenza e integrità della provenienza. \\
 \end{longtable}
@@ -71,4 +71,4 @@ Le voci \texttt{MU-Fig.$n$} indicano le tavole grafiche e i wireframe di design 
 \end{itemize}
 
 \paragraph{Esito della verifica.}
-Tutti i requisiti funzionali RF-01--RF-19 risultano collegati ad almeno un caso d'uso, una user story, i relativi criteri di accettazione e un mockup. Per gli RNF, i requisiti di determinismo, prestazioni, tracciabilità, interpretabilità, isolamento AI e trasparenza sono tracciati verso i mockup e gli use case pertinenti; i requisiti di isolamento del dominio e di manutenibilità sono motivati nella Sezione~\ref{sec:RNF} e verificati attraverso l'architettura e i test, non attraverso un artefatto visuale. La copertura dello snapshot immutabile (RNF-10) è parziale nel prototipo ed è esplicitamente rinviata al D2. Non sono presenti collegamenti ``da definire''.
+Tutti i requisiti funzionali RF-01--RF-19 risultano collegati ad almeno un caso d'uso, una user story, i relativi criteri di accettazione e un mockup. Per gli RNF, i requisiti di determinismo, prestazioni, tracciabilità, interpretabilità, isolamento AI e trasparenza sono tracciati verso i mockup e gli use case pertinenti; i requisiti di isolamento del dominio e di manutenibilità sono motivati nella Sezione~\ref{sec:RNF} e verificati attraverso l'architettura e i test, non attraverso un artefatto visuale. La copertura dello snapshot immutabile (RNF-10) è parziale: il run registra \texttt{snapshotId} = \texttt{scenarioId}, mentre la revisione immutabile del catalogo resta un debito della roadmap (M1/T3). Non sono presenti collegamenti ``da definire''.
