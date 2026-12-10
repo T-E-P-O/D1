@@ -140,7 +140,7 @@ Spiegazioni locali e unico portafoglio ottimo restituito & Limiti & M4 \\
 AI non conversazionale e non addestrata su dati comunali & Limiti; \RNFref{rnf:ai_isolamento} & T5 \\
 Prototipo senza autenticazione, ruoli e persistenza server-side & Limiti & T1 \\
 Prestazioni e scalabilità limitate al dataset demo & Limiti; \RNFref{rnf:prestazioni} & T2 \\
-Debiti rinviati al D2: snapshot RNF-10, vincoli editabili, import interventi, allineamenti & \RNFref{rnf:snapshot}; CH-TEPO-05/11 & M1; T3 \\
+Debiti residui dopo il D2: snapshot completo delle revisioni del catalogo, inclusione/esclusione obbligatoria, import delle opzioni di intervento e allineamenti & \RNFref{rnf:snapshot}; CH-TEPO-05/11 & M1; T3 \\
 \bottomrule
 \end{tabular}
 \caption{Cenni di evoluzione presenti nella baseline e loro collocazione nella roadmap.}
@@ -174,7 +174,7 @@ F4 & Esercizio reale e cut-over & Doppio binario demo/reale, collaudo con gli ut
 La migrazione dipende dalla disponibilità e dalla qualità dei dati comunali, dalla titolarità e dagli accordi con gli uffici competenti, oltre che dai vincoli di sicurezza e privacy applicabili ai dati di consumo. Altri rischi sono la variabilità normativa di incentivi e tariffe, la necessità di riconciliare identificativi e formati dei sistemi esistenti, la capacità organizzativa degli operatori e la crescita dei tempi di risposta su cataloghi più grandi. Le mitigazioni sono il profilo dei dati anticipato in F0, i criteri di qualità e i gate di fase, il doppio binario con il dataset demo, il rollback per lotto e la verifica delle prestazioni in T2. Il mantenimento del dataset demo come sandbox evita che un dato reale incompleto o non validato entri nel percorso decisionale.
 
 \paragraph*{Milestone funzionali.}
-La Tabella~\ref{tab:milestone-funzionali} definisce l'ordine delle capacità utente. Ogni milestone è verificabile con criteri di accettazione coerenti con le user story e i requisiti esistenti; le nuove capacità saranno formalizzate come requisiti nel D2 e soggette a impact analysis, senza modificare retroattivamente gli identificativi stabili della baseline.
+La Tabella~\ref{tab:milestone-funzionali} definisce l'ordine delle capacità utente. Ogni milestone è verificabile con criteri di accettazione coerenti con le user story e i requisiti esistenti; le nuove capacità sono raccolte nel D2 come prospettive di evoluzione e restano soggette a impact analysis, senza modificare retroattivamente gli identificativi stabili della baseline.
 
 \begin{table}[H]
 \centering
@@ -185,7 +185,7 @@ La Tabella~\ref{tab:milestone-funzionali} definisce l'ordine delle capacità ute
 \toprule
 \textbf{Milestone} & \textbf{Contenuto funzionale} & \textbf{Requisiti impattati} & \textbf{Criterio di uscita} \\
 \midrule
-M1 & Consolidamento D2: vincoli editabili, import delle opzioni di intervento, snapshot completo delle revisioni, registro di audit completo e allineamento delle note di realizzazione & \RFref{rf:vincoli_scenario}, \RFref{rf:import_csv}, \RFref{rf:storico}, \RNFref{rnf:snapshot}; CH-TEPO-05/11 & Debiti del D2 chiusi; test e verifica documentati \\
+M1 & Consolidamento post-D2: inclusione/esclusione obbligatoria, import delle opzioni di intervento, snapshot completo delle revisioni, registro di audit best-effort da irrobustire e allineamento delle note di realizzazione & \RFref{rf:vincoli_scenario}, \RFref{rf:import_csv}, \RFref{rf:storico}, \RNFref{rnf:snapshot}; CH-TEPO-05/11 & Debiti residui chiusi; test e verifica documentati \\
 M2 & Pilota di dati reali: edifici da SIT/catasto e consumi storici, con provenienza mista e timbro dinamico & \RFref{rf:catalogo_edifici}, \RFref{rf:catalogo_interventi}, \RFref{rf:provenienza}, \RNFref{rnf:trasparenza} & Catalogo pilota validato; accettazione degli utenti \\
 M3 & Pianificazione pluriennale e incentivi: vincolo di cassa annuo, piano triennale, Conto Termico e PNRR & \RFref{rf:config_scenario}, \RFref{rf:ottimizzazione}, \RFref{rf:risultati} & Scenari multi-anno verificati; regole di incentivo validate \\
 M4 & Frontiera di Pareto e ottimizzazione multi-obiettivo con pesature personalizzabili, estensione delle spiegazioni alle alternative non dominate & \RFref{rf:ottimizzazione}, \RFref{rf:spiegazioni}, \RFref{rf:sensibilita} & Frontiera corretta sui casi di test; spiegazioni deterministiche \\
@@ -220,7 +220,7 @@ T5 & Osservabilità, AI governance e monitoraggio: log di audit, telemetria, LLM
 \end{table}
 
 \paragraph*{Criteri di successo e governance.}
-L'evoluzione è considerata riuscita se, a ogni fase, sono verificati: copertura e qualità del dato concordate con il Comune; provenienza dichiarata per il 100\% dei record; associazione di ogni esecuzione di audit alla revisione del catalogo; rispetto delle soglie di prestazione anche su cataloghi reali; assenza di regressioni su determinismo, spiegazioni, accessibilità e usabilità; adozione effettiva da parte degli operatori. La roadmap è un documento di indirizzo, non un impegno contrattuale: ogni milestone entra nel perimetro solo dopo un'analisi di impatto e una decisione esplicita, ed è tracciata secondo la Sezione~\ref{sec:modifiche}. Il D2 aggiornerà il piano con tempi, responsabilità e criteri di accettazione dettagliati.
+L'evoluzione è considerata riuscita se, a ogni fase, sono verificati: copertura e qualità del dato concordate con il Comune; provenienza dichiarata per il 100\% dei record; associazione di ogni esecuzione di audit alla revisione del catalogo; rispetto delle soglie di prestazione anche su cataloghi reali; assenza di regressioni su determinismo, spiegazioni, accessibilità e usabilità; adozione effettiva da parte degli operatori. La roadmap è un documento di indirizzo, non un impegno contrattuale: ogni milestone entra nel perimetro solo dopo un'analisi di impatto e una decisione esplicita, ed è tracciata secondo la Sezione~\ref{sec:modifiche}. Il D2 raccoglie le prospettive di evoluzione; tempi, responsabilità e criteri di accettazione dettagliati restano da concordare.
 
 \subsection*{Scelta dello stack tecnologico e motivazione architetturale}
 La definizione dell'architettura software di TEPO ha comportato un'approfondita analisi di trade-off tra le alternative comunemente adottate in ambito web e i requisiti specifici di affidabilità, correttezza matematica e integrità imposti da uno strumento decisionale della Pubblica Amministrazione.
