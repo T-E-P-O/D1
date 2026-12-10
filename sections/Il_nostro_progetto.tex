@@ -108,14 +108,119 @@ Le prestazioni dichiarate nei requisiti non funzionali sono riferite allo scenar
 \paragraph{Non sostituisce il giudizio tecnico e amministrativo}
 TEPO non calcola incentivi, tariffe o prezzi reali dell'energia, non verifica la fattibilità tecnica degli interventi e non assume responsabilità decisionali. Il risultato del solver è un supporto alla discussione: la decisione finale resta in capo all'amministrazione e va motivata con gli strumenti ordinari del procedimento amministrativo.
 
-\subsection*{Migliorie e prospettive di sviluppo futuro}
-In caso di adozione formale e prosecuzione del progetto da parte dell'Amministrazione comunale, sono previste le seguenti linee di evoluzione metodologica e applicativa:
-\begin{itemize}[leftmargin=1.4em, itemsep=0.25em]
-    \item \textbf{Integrazione con banche dati reali del Comune di Trento.} Transizione progressiva dal dataset sintetico dimostrativo all'acquisizione di flussi informativi ufficiali: collegamento con il Sistema Informativo Territoriale (SIT/GIS comunale), il catasto degli immobili pubblici, le banche dati dei consumi storici (bollette energetiche e telelettura) e la piattaforma Open Data del Trentino.
-    \item \textbf{Pianificazione pluriennale e incentivi (multi-year scheduling).} Estensione del solver a un orizzonte multi-periodale (es. piano triennale delle opere pubbliche), con modellazione del vincolo di cassa anno per anno e integrazione automatica delle quote di incentivo statale (Conto Termico 2.0/3.0, detrazioni fiscali e contributi PNRR).
-    \item \textbf{Frontiera di Pareto e ottimizzazione multi-obiettivo.} Introduzione di algoritmi di calcolo della frontiera di Pareto per permettere alla Giunta e ai comitati tecnici di esplorare direttamente il compromesso non dominato tra risparmio economico, kWh risparmiati e tonnellate di CO\textsubscript{2} evitate con pesature personalizzabili.
-    \item \textbf{Monitoraggio post-intervento e digital twin.} Modulo di verifica ex-post mediante telemetria IoT per confrontare i risparmi reali misurati sul campo con quelli previsti dal modello al momento della selezione.
+\subsection*{Prospettive di sviluppo e roadmap}
+Le prospettive che seguono raccolgono in modo unitario i cenni di evoluzione presenti nella baseline --- i limiti dichiarati nella sezione precedente, il vincolo di manutenibilità e di revisione immutabile del catalogo (\RNFref{rnf:manutenibilita}, \RNFref{rnf:snapshot}), la trasparenza sulla provenienza dei dati (\RFref{rf:provenienza}, \RNFref{rnf:trasparenza}) e le attività già rinviate al D2 --- e li organizzano in un piano di migrazione e in milestone verificabili. L'evoluzione è subordinata all'adozione formale del progetto da parte dell'Amministrazione comunale e non modifica i requisiti della baseline: ogni scostamento è gestito secondo la Sezione~\ref{sec:modifiche}. Le tempistiche e lo sforzo saranno concordati nel D2; questa sezione definisce l'ordine delle attività e i criteri di uscita, non impegni calendariali.
+
+\paragraph*{Principi guida.}
+L'evoluzione mantiene gli invarianti che rendono TEPO uno strumento decisionale verificabile:
+\begin{itemize}[leftmargin=1.4em, itemsep=0.2em]
+    \item \textbf{Determinismo e spiegabilità.} Il solver continua a produrre lo stesso portafoglio a parità di scenario e le spiegazioni restano deterministiche e classificabili (\RNFref{rnf:determinismo}, \RNFref{rnf:interpretabilita}); l'introduzione di nuove fonti non può rendere opaco il calcolo.
+    \item \textbf{Provenienza esplicita.} Ogni record dichiara la propria origine (reale, sintetica o mista) e il timbro dell'interfaccia riflette lo stato effettivo del catalogo (\RFref{rf:provenienza}, \RNFref{rnf:trasparenza}).
+    \item \textbf{AI opzionale e subordinata all'approvazione umana.} L'assistente resta confinato alla proposta di parametri e l'applicazione continua a funzionare senza provider esterno (\RNFref{rnf:ai_isolamento}).
+    \item \textbf{Incrementalità e reversibilità.} La migrazione procede per fonti e per lotti, con doppio binario demo/reale e possibilità di rollback; il dataset demo resta disponibile come ambiente di prova e base di regressione.
+    \item \textbf{Decisione umana.} Nessuna integrazione o automazione sottrae all'Amministrazione la responsabilità della scelta finale.
 \end{itemize}
+
+\paragraph*{Cenni raccolti e lettura unitaria.}
+I limiti dichiarati e i rinvii al D2 non sono trattati come eccezioni isolate: ciascuno è ricondotto a una fase o a una milestone, come sintetizzato nella Tabella~\ref{tab:cenni}. La tabella non introduce nuovi requisiti; rende esplicito il collegamento tra la baseline e il percorso di evoluzione.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{L{4.7cm} L{3.7cm} L{6.8cm}}
+\toprule
+\textbf{Cenno nella baseline} & \textbf{Fonte} & \textbf{Risposta nella roadmap} \\
+\midrule
+Dati sintetici e assenza di integrazione con i sistemi comunali & Limiti; \RFref{rf:provenienza}; \RNFref{rnf:trasparenza} & Fasi F0--F4; M2; T3 \\
+Modello mono-obiettivo e assenza di frontiera di Pareto & Limiti; CH-TEPO-02 & M4; T4 \\
+Orizzonte temporale singolo, incentivi e monitoraggio ex-post assenti & Limiti; CH-TEPO-02 & M3; M5; T4 \\
+Spiegazioni locali e unico portafoglio ottimo restituito & Limiti & M4 \\
+AI non conversazionale e non addestrata su dati comunali & Limiti; \RNFref{rnf:ai_isolamento} & T5 \\
+Prototipo senza autenticazione, ruoli e persistenza server-side & Limiti & T1 \\
+Prestazioni e scalabilità limitate al dataset demo & Limiti; \RNFref{rnf:prestazioni} & T2 \\
+Debiti rinviati al D2: snapshot RNF-10, vincoli editabili, import interventi, allineamenti & \RNFref{rnf:snapshot}; CH-TEPO-05/11 & M1; T3 \\
+\bottomrule
+\end{tabular}
+\caption{Cenni di evoluzione presenti nella baseline e loro collocazione nella roadmap.}
+\label{tab:cenni}
+\end{table}
+
+\paragraph*{Piano di migrazione dal dataset demo ai dati reali.}
+La migrazione non è una sostituzione in blocco: procede per fonti e per lotti controllati, con un periodo di doppio binario in cui il dataset demo resta disponibile come sandbox e come riferimento di regressione. Ogni lotto introdotto nel catalogo riceve una revisione immutabile e una provenienza esplicita, così che i risultati prodotti prima e dopo la migrazione restino ricostruibili e distinguibili (\RNFref{rnf:snapshot}, \RFref{rf:storico}). La Tabella~\ref{tab:migrazione} riassume le fasi, le fonti e i criteri di uscita.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{L{1.2cm} L{4.0cm} L{6.3cm} L{3.5cm}}
+\toprule
+\textbf{Fase} & \textbf{Fonti e obiettivo} & \textbf{Attività principali} & \textbf{Criterio di uscita} \\
+\midrule
+F0 & Preparazione e governance: titolarità, privacy, data contract, mappatura degli identificativi & Definizione delle regole di qualità, del modello di provenienza e delle revisioni del catalogo; accordi con gli uffici competenti & Data contract e regole approvati; responsabili dei dati nominati \\
+F1 & Edifici reali da SIT/GIS e catasto degli immobili pubblici & Import controllato, deduplicazione, riconciliazione degli identificativi, verifica delle coordinate e delle superfici & Catalogo edifici reali validato; provenienza corretta per record \\
+F2 & Consumi e costi da bollette, telelettura e contabilità & ETL, normalizzazione delle unità di misura, costruzione delle serie storiche, ricalcolo del payback & Copertura e qualità minime concordate; payback dichiarato come stima su dati reali \\
+F3 & Open Data Trentino, incentivi (Conto Termico, PNRR) e tariffe & Arricchimento del catalogo, regole di calcolo degli incentivi, gestione di scenari multi-fonte & Regole validate; provenienza e decorrenza tracciate \\
+F4 & Esercizio reale e cut-over & Doppio binario demo/reale, collaudo con gli utenti, timbro dinamico, piano di rollback & Accettazione degli utenti; demo in sandbox; go-live autorizzato \\
+\bottomrule
+\end{tabular}
+\caption{Fasi del piano di migrazione dal dataset demo ai dati reali.}
+\label{tab:migrazione}
+\end{table}
+
+\paragraph*{Rischi, dipendenze e reversibilità.}
+La migrazione dipende dalla disponibilità e dalla qualità dei dati comunali, dalla titolarità e dagli accordi con gli uffici competenti, oltre che dai vincoli di sicurezza e privacy applicabili ai dati di consumo. Altri rischi sono la variabilità normativa di incentivi e tariffe, la necessità di riconciliare identificativi e formati dei sistemi esistenti, la capacità organizzativa degli operatori e la crescita dei tempi di risposta su cataloghi più grandi. Le mitigazioni sono il profilo dei dati anticipato in F0, i criteri di qualità e i gate di fase, il doppio binario con il dataset demo, il rollback per lotto e la verifica delle prestazioni in T2. Il mantenimento del dataset demo come sandbox evita che un dato reale incompleto o non validato entri nel percorso decisionale.
+
+\paragraph*{Milestone funzionali.}
+La Tabella~\ref{tab:milestone-funzionali} definisce l'ordine delle capacità utente. Ogni milestone è verificabile con criteri di accettazione coerenti con le user story e i requisiti esistenti; le nuove capacità saranno formalizzate come requisiti nel D2 e soggette a impact analysis, senza modificare retroattivamente gli identificativi stabili della baseline.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{L{1.9cm} L{4.9cm} L{3.9cm} L{4.1cm}}
+\toprule
+\textbf{Milestone} & \textbf{Contenuto funzionale} & \textbf{Requisiti impattati} & \textbf{Criterio di uscita} \\
+\midrule
+M1 & Consolidamento D2: vincoli editabili, import delle opzioni di intervento, snapshot completo delle revisioni, registro di audit completo e allineamento delle note di realizzazione & \RFref{rf:vincoli_scenario}, \RFref{rf:import_csv}, \RFref{rf:storico}, \RNFref{rnf:snapshot}; CH-TEPO-05/11 & Debiti del D2 chiusi; test e verifica documentati \\
+M2 & Pilota di dati reali: edifici da SIT/catasto e consumi storici, con provenienza mista e timbro dinamico & \RFref{rf:catalogo_edifici}, \RFref{rf:catalogo_interventi}, \RFref{rf:provenienza}, \RNFref{rnf:trasparenza} & Catalogo pilota validato; accettazione degli utenti \\
+M3 & Pianificazione pluriennale e incentivi: vincolo di cassa annuo, piano triennale, Conto Termico e PNRR & \RFref{rf:config_scenario}, \RFref{rf:ottimizzazione}, \RFref{rf:risultati} & Scenari multi-anno verificati; regole di incentivo validate \\
+M4 & Frontiera di Pareto e ottimizzazione multi-obiettivo con pesature personalizzabili, estensione delle spiegazioni alle alternative non dominate & \RFref{rf:ottimizzazione}, \RFref{rf:spiegazioni}, \RFref{rf:sensibilita} & Frontiera corretta sui casi di test; spiegazioni deterministiche \\
+M5 & Monitoraggio post-intervento e digital twin: telemetria IoT, confronto previsto/consuntivato e report ex-post & \RFref{rf:risultati}, \RFref{rf:storico}, \RNFref{rnf:tracciabilita} & Pipeline di telemetria attiva; report ex-post verificato \\
+\bottomrule
+\end{tabular}
+\caption{Milestone funzionali e criteri di uscita.}
+\label{tab:milestone-funzionali}
+\end{table}
+
+\paragraph*{Milestone tecniche.}
+Le milestone tecniche abilitano quelle funzionali e sono trasversali ai lotti di migrazione. La Tabella~\ref{tab:milestone-tecniche} ne riporta contenuto, dipendenze e criteri di uscita.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{L{1.9cm} L{5.4cm} L{2.9cm} L{4.6cm}}
+\toprule
+\textbf{Milestone} & \textbf{Contenuto tecnico} & \textbf{Dipendenze} & \textbf{Criterio di uscita} \\
+\midrule
+T1 & Production readiness: autenticazione, ruoli, multi-utenza, persistenza server-side di scenari e storico, backup e baseline di sicurezza & M1 & Checklist di hardening e test di sicurezza superati \\
+T2 & Scalabilità e prestazioni: collaudo di carico su cataloghi estesi e utenti concorrenti, sensibilità asincrona, caching e gestione dei timeout & T1 & Soglie di \RNFref{rnf:prestazioni} verificate e documentate \\
+T3 & Piattaforma dati e integrazioni: connettori/ETL, validazione e deduplicazione, revisioni immutabili, provenienza per record e API versionate & M2 & Pipeline in esercizio; data quality gate superati \\
+T4 & Evoluzione del solver: multi-periodo, incentivi, frontiera di Pareto e pesature multi-obiettivo & M3, M4 & Modelli verificati; determinismo e riproducibilità preservati \\
+T5 & Osservabilità, AI governance e monitoraggio: log di audit, telemetria, LLM opzionale con tracciamento e approvazione, CI/CD & M5 & Runbook e dashboard attivi; audit end-to-end verificato \\
+\bottomrule
+\end{tabular}
+\caption{Milestone tecniche e criteri di uscita.}
+\label{tab:milestone-tecniche}
+\end{table}
+
+\paragraph*{Criteri di successo e governance.}
+L'evoluzione è considerata riuscita se, a ogni fase, sono verificati: copertura e qualità del dato concordate con il Comune; provenienza dichiarata per il 100\% dei record; associazione di ogni esecuzione di audit alla revisione del catalogo; rispetto delle soglie di prestazione anche su cataloghi reali; assenza di regressioni su determinismo, spiegazioni, accessibilità e usabilità; adozione effettiva da parte degli operatori. La roadmap è un documento di indirizzo, non un impegno contrattuale: ogni milestone entra nel perimetro solo dopo un'analisi di impatto e una decisione esplicita, ed è tracciata secondo la Sezione~\ref{sec:modifiche}. Il D2 aggiornerà il piano con tempi, responsabilità e criteri di accettazione dettagliati.
 
 \subsection*{Scelta dello stack tecnologico e motivazione architetturale}
 La definizione dell'architettura software di TEPO ha comportato un'approfondita analisi di trade-off tra le alternative comunemente adottate in ambito web e i requisiti specifici di affidabilità, correttezza matematica e integrità imposti da uno strumento decisionale della Pubblica Amministrazione.
