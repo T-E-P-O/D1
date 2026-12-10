@@ -19,17 +19,17 @@ L'ottimizzazione di uno scenario contenente fino a 30 opzioni candidate deve con
 \textbf{Motivazione:} la soglia di 5 secondi è stata concordata per garantire che l'analisi what-if possa essere utilizzata in modo interattivo durante riunioni tecniche, senza interrompere il flusso di discussione dell'operatore. Il valore di riferimento dei 30 candidati corrisponde allo scenario canonico del prototipo.
 
 \RNF{Tracciabilità e auditabilità delle decisioni.} \label{rnf:tracciabilita}
-Ogni esecuzione di ottimizzazione deve essere persistita ai fini di audit, con: identificativo dell'esecuzione, istante di esecuzione, parametri di input, stato del calcolo, indici aggregati, spiegazioni prodotte e hash canonico del problema. Lo storico deve essere consultabile e non modificabile dall'interfaccia utente; le analisi di sensibilità, in quanto esplorazioni e non risultati di audit, devono esserne escluse in modo esplicito.
+Le decisioni assunte con TEPO devono essere ricostruibili e giustificabili a posteriori attraverso lo storico delle esecuzioni definito in \RFref{rf:storico}.
 
 \textbf{Motivazione:} l'auditabilità delle scelte è richiesta per garantire che le decisioni assunte sulla base di TEPO possano essere ricostruite e giustificate in sede di controllo amministrativo, anche a distanza di tempo.
 
 \RNF{Interpretabilità delle spiegazioni.} \label{rnf:interpretabilita}
-Ogni opzione candidata deve essere corredata da una spiegazione deterministica riconducibile a una categoria esplicita (selezione diretta, selezione come prerequisito, esclusione per uno specifico vincolo, esclusione non localmente dimostrabile). Il sistema non deve produrre spiegazioni in linguaggio naturale generato in modo non deterministico per classificare la causa di selezione o esclusione; le spiegazioni devono citare gli identificativi e i vincoli effettivamente utilizzati nel calcolo.
+Le spiegazioni di cui a \RFref{rf:spiegazioni} devono essere deterministiche e verificabili, non possono essere prodotte mediante generazione in linguaggio naturale non deterministica e devono citare gli identificativi e i vincoli effettivamente utilizzati nel calcolo.
 
 \textbf{Motivazione:} la trasparenza decisionale è uno degli obiettivi primari dichiarati dal committente; spiegazioni opache o non riproducibili non sarebbero accettabili in sede di presentazione dei risultati alla cittadinanza.
 
 \RNF{Isolamento e opzionalità della componente AI.} \label{rnf:ai_isolamento}
-La componente di assistenza AI deve essere confinata alla generazione di proposte di configurazione e non deve avere accesso in scrittura ai dati di catalogo, ai vincoli, ai parametri di scenario applicati, al risultato dell'ottimizzazione né alle spiegazioni. L'applicativo deve essere pienamente funzionante in assenza di configurazione di un provider linguistico esterno e non deve richiedere alcuna chiave API per l'esecuzione della demo locale; nessuna credenziale o chiave deve essere inclusa nel repository.
+La componente di assistenza AI è opzionale e isolata secondo \RNFref{rnf:isolamento}; l'applicativo deve essere pienamente funzionante in assenza di configurazione di un provider linguistico esterno e non deve richiedere alcuna chiave API per l'esecuzione della demo locale. Nessuna credenziale o chiave deve essere inclusa nel repository.
 
 \textbf{Motivazione:} l'app funziona completamente senza API key per scelta architetturale esplicita, al fine di garantire la riproducibilità della demo in contesti offline o in assenza di credenziali esterne e per evitare che l'attivazione di un modello linguistico possa introdurre comportamenti non verificabili nel perimetro decisionale.
 
@@ -59,6 +59,6 @@ Il sistema deve rendere esplicito il percorso decisionale e guidare l'utente in 
 \textbf{Motivazione:} il sistema è destinato a un ufficio tecnico e non a utenti esperti di strumenti di ottimizzazione; il committente ha richiesto che il percorso di configurazione e lettura dei risultati sia comprensibile senza corsi dedicati. La verifica tramite prova osservata è stata preferita a una soglia temporale arbitraria.
 
 \RNF{Trasparenza e integrità della provenienza del dato.} \label{rnf:trasparenza}
-Il sistema deve rendere verificabile in ogni momento la provenienza dei dati e lo stato del prototipo: i valori sintetici devono essere riconoscibili come tali, il payback deve essere dichiarato come stima demo, la fonte del dataset e il modello di ottimizzazione devono essere riportati nel piè di pagina e nessun dato reale del Comune deve essere presentato come acquisito. L'integrità del dato deve essere preservata in importazione: nessun valore malformato può essere convertito in zero e nessuna riga può essere inserita senza essere stata validata.
+La provenienza, la natura sintetica e l'integrità del dato devono essere verificabili in ogni momento; le modalità sono definite in \RFref{rf:provenienza} e in \RFref{rf:import_csv}.
 
 \textbf{Motivazione:} l'onestà del dato è una condizione di fiducia per un sistema che produce numeri destinati a supportare decisioni pubbliche; la natura sintetica del dataset deve essere chiara anche a chi consulta il sistema senza aver partecipato alla sua configurazione.
