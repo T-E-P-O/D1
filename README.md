@@ -3,7 +3,7 @@
 Repository ufficiale del **Deliverable D1** per il progetto **TEPO** (*Trento Energy Portfolio Optimizer*), sviluppato nell'ambito dell'insegnamento di **Ingegneria del Software** (A.A. 2026/2027) presso l'**Università degli Studi di Trento** in cooperazione con l'iniziativa *"100 progetti per il Comune di Trento"*.
 
 - **Codice sorgente del software:** [https://github.com/T-E-P-O/TEPO](https://github.com/T-E-P-O/TEPO)
-- **Demo online (Render):** [https://tepo.onrender.com](https://tepo.onrender.com)
+- **Demo online (Render):** [https://tepobozza.onrender.com](https://tepobozza.onrender.com)
 - **Team di sviluppo:**
   - Mirco Negri
   - Gabriele Duca
