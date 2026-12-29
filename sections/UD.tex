@@ -141,14 +141,14 @@ Le Figure~\ref{fig:uc-dati}, \ref{fig:uc-decisione} e \ref{fig:uc-analisi} ripor
 \textbf{Descrizione:}
 \begin{enumerate}[leftmargin=1.6em, itemsep=0.1em]
     \item L'utente apre la sezione ``Vincoli applicati''.
-    \item Il sistema mostra i vincoli correnti raggruppati per tipo (incompatibilità, prerequisiti, numero massimo, inclusioni ed esclusioni).
-    \item L'utente aggiunge una coppia di opzioni incompatibili, una relazione di prerequisito, un limite numerico su un sottoinsieme oppure un'inclusione o esclusione obbligatoria.
+    \item Il sistema mostra i vincoli correnti raggruppati per tipo (incompatibilità, prerequisiti, numero massimo).
+    \item L'utente aggiunge una coppia di opzioni incompatibili, una relazione di prerequisito oppure un limite numerico su un sottoinsieme.
     \item Il sistema valida il vincolo rispetto al catalogo e allo scenario e lo mostra nella lista.
     \item L'utente può rimuovere un vincolo precedentemente aggiunto.
 \end{enumerate}
 \textbf{Estensioni:} se un vincolo rende il problema inammissibile, il sistema lo segnala e propone la diagnostica; l'utente può rimuoverlo e rieseguire l'ottimizzazione.\par
 \textbf{Nota di realizzazione:} nel prototipo demo i vincoli sono precaricati e mostrati in sola lettura; le interazioni descritte rappresentano il comportamento previsto dalla baseline e saranno allineate nel D2.
-\textbf{Eccezioni:} se la stessa opzione risulta contemporaneamente inclusa ed esclusa, il sistema rifiuta il salvataggio con un messaggio specifico; se viene introdotto un ciclo di prerequisiti, il sistema lo segnala; se il numero massimo non è positivo o fa riferimento a opzioni inesistenti, il vincolo viene rifiutato; se i vincoli vengono modificati dopo un'ottimizzazione, il risultato precedente non è più valido per lo scenario corrente e il sistema lo rende evidente.
+\textbf{Eccezioni:} se viene introdotto un ciclo di prerequisiti, il sistema lo segnala; se il numero massimo non è positivo o fa riferimento a opzioni inesistenti, il vincolo viene rifiutato; se i vincoli vengono modificati dopo un'ottimizzazione, il risultato precedente non è più valido per lo scenario corrente e il sistema lo rende evidente.
 
 % ---------------------------------------------------------------- UC-07
 \subsection*{Use Case UC-07: Eseguire l'ottimizzazione}
