@@ -46,7 +46,7 @@ pdflatex D1_main.tex
 pdflatex D1_main.tex
 ```
 
-Il documento compilato finale è disponibile direttamente in questo repository nel file [`D1.pdf`](./D1.pdf).
+Il documento compilato finale è pubblicato come asset della release [v1.4](https://github.com/T-E-P-O/D1/releases/tag/v1.4) (`TEPO-D1_v1.4.pdf`), compilato dai sorgenti su `main`.
 
 ### Sincronizzazione con Overleaf
 Il repository è pronto per l'importazione diretta o la sincronizzazione Git con [Overleaf](https://www.overleaf.com):
