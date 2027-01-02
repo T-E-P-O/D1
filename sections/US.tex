@@ -20,7 +20,7 @@ Come \textit{operatore tecnico del Comune} voglio visualizzare gli edifici su un
 
 \paragraph{Criteri di accettazione:}
 \begin{itemize}[leftmargin=1.4em]
-    \item \textbf{AC-US02-01:} Dato che l'utente accede alla pagina ``Mappa'', quando la pagina è caricata, allora il sistema mostra gli edifici come marcatori posizionati alle coordinate registrate, con dimensione proporzionale all'investimento associato.
+    \item \textbf{AC-US02-01:} Dato che l'utente accede alla pagina ``Mappa'', quando la pagina è caricata, allora il sistema mostra gli edifici come marcatori posizionati alle coordinate registrate, con dimensione proporzionale all'investimento associato, su Google Maps quando è presente una chiave oppure su OpenStreetMap (fallback o scelta manuale), senza clustering e senza dati catastali.
     \item \textbf{AC-US02-02:} Dato che l'utente visualizza la mappa con un ultimo risultato disponibile, quando i marcatori sono renderizzati, allora lo stato è codificato con colore, contorno e etichetta testuale (con interventi selezionati, selezionati ed esclusi, solo esclusi, non valutato).
     \item \textbf{AC-US02-03:} Dato che l'utente cerca o seleziona un edificio dall'elenco accessibile, quando l'edificio è individuato, allora il sistema mostra il dettaglio con indirizzo, comune, tipologia, superficie, stato e interventi associati.
 \end{itemize}
@@ -44,9 +44,10 @@ Come \textit{operatore tecnico del Comune} voglio poter caricare edifici da file
 \paragraph{Criteri di accettazione:}
 \begin{itemize}[leftmargin=1.4em]
     \item \textbf{AC-US04-01:} Dato che l'utente accede alla pagina ``Import'', quando carica un file o incolla un contenuto CSV e avvia la validazione, allora il sistema mostra un'anteprima delle righe valide, delle righe scartate e delle relative motivazioni senza modificare il database.
-    \item \textbf{AC-US04-02:} Dato che il sistema ha prodotto un'anteprima con almeno una riga valida, quando l'utente conferma l'importazione, allora il sistema persiste solo le righe valide e riporta il numero di record inseriti e scartati.
+    \item \textbf{AC-US04-02:} Dato che il sistema ha prodotto un'anteprima con almeno una riga valida, quando l'amministratore conferma con token l'importazione dei soli edifici, allora il sistema persiste solo le righe valide come dataset salvato, nominato e attivabile in transazione, con provenienza dichiarata, riporta il numero di record inseriti e scartati e consente il ritorno al dataset demo.
     \item \textbf{AC-US04-03:} Dato che una riga contiene un valore numerico malformato, quando il sistema esegue la validazione, allora la riga viene scartata con motivazione esplicita e non viene interpretata come zero.
     \item \textbf{AC-US04-04:} Dato che un identificativo è già presente nel catalogo, quando il sistema esegue la validazione, allora la riga viene rifiutata con la relativa motivazione; un identificativo ripetuto all'interno del file viene scartato in fase di conferma.
+    \item \textbf{AC-US04-05:} Dato che il token amministratore non è configurato o non è valido, quando l'utente tenta la conferma, allora la scrittura è rifiutata; i dati reali sono rifiutati senza autorizzazione (issue \#35 aperta).
 \end{itemize}
 
 % ---------------------------------------------------------------- US-05
@@ -67,13 +68,13 @@ Come \textit{operatore tecnico del Comune} voglio specificare i vincoli dello sc
 
 \paragraph{Criteri di accettazione:}
 \begin{itemize}[leftmargin=1.4em]
-    \item \textbf{AC-US06-01:} Dato che l'utente è nella pagina ``Scenario'', quando aggiunge una coppia di opzioni incompatibili o una relazione di prerequisito, allora il sistema memorizza il vincolo e lo mostra nella lista dei vincoli correnti.
+    \item \textbf{AC-US06-01:} Dato che l'utente è nella pagina ``Scenario'', quando imposta per un candidato l'inclusione o l'esclusione forzata, allora il sistema memorizza il vincolo e lo mostra nella lista dei vincoli correnti; incompatibilità e prerequisiti sono definibili solo tramite API e in interfaccia sono in sola lettura (liste vuote inviate dall'interfaccia).
     \item \textbf{AC-US06-02:} Dato che l'utente è nella pagina ``Scenario'', quando specifica un numero massimo di opzioni ammissibili su un sottoinsieme, allora il sistema memorizza il vincolo e lo rende visibile nel riepilogo.
     \item \textbf{AC-US06-03:} Dato che l'utente tenta di salvare uno scenario con la stessa opzione contemporaneamente inclusa ed esclusa, oppure con un vincolo che fa riferimento a un'opzione inesistente, allora il sistema blocca il salvataggio e mostra un messaggio di errore specifico.
     \item \textbf{AC-US06-04:} Dato che i vincoli sono stati modificati dopo un'esecuzione, quando l'utente consulta il risultato precedente, allora il sistema rende evidente che il risultato non è più valido per lo scenario corrente.
 \end{itemize}
 
-\noindent\textit{Nota:} nel prototipo attuale i vincoli del dataset demo sono precaricati e mostrati in sola lettura; le interazioni descritte rappresentano il comportamento previsto dalla baseline e saranno allineate nel D2.
+\noindent\textit{Nota:} inclusione/esclusione forzata è presente in API e interfaccia come vincolo per candidato; incompatibilità e prerequisiti sono solo via API, con vincoli in sola lettura in interfaccia.
 
 % ---------------------------------------------------------------- US-07
 \US{Esecuzione dell'ottimizzazione} \label{us:ottimizza}
@@ -95,7 +96,7 @@ Come \textit{operatore tecnico del Comune} voglio leggere il dossier del portafo
 \begin{itemize}[leftmargin=1.4em]
     \item \textbf{AC-US08-01:} Dato che esiste un risultato, quando l'utente apre la pagina ``Risultato'', allora il sistema mostra l'audit strip con identificativo, hash, istante, stato del solver, prova di ottimalità e stato del tie-break.
     \item \textbf{AC-US08-02:} Dato che il dossier è aperto, quando l'utente consulta gli indicatori, allora il sistema mostra investimento, budget residuo, risparmio energetico, risparmio economico, CO\textsubscript{2} evitata e numero di interventi con unità di misura esplicite.
-    \item \textbf{AC-US08-03:} Dato che il dossier è aperto, quando l'utente consulta il portafoglio, allora il sistema mostra gli interventi selezionati con edificio, investimento, risparmio energetico e motivazione, insieme all'impiego del budget e all'allocazione per edificio.
+    \item \textbf{AC-US08-03:} Dato che il dossier è aperto, quando l'utente consulta il portafoglio, allora il sistema mostra gli interventi selezionati con edificio, investimento, risparmio energetico e motivazione, insieme all'impiego del budget, all'allocazione per edificio e al planner a timeline per la ripartizione manuale post-risultato (assunzione dichiarata; solver mono-periodo).
     \item \textbf{AC-US08-04:} Dato che non esiste alcun risultato, quando l'utente apre la pagina ``Risultato'', allora il sistema mostra uno stato vuoto con l'azione ``Configura uno scenario''.
 \end{itemize}
 
@@ -119,7 +120,7 @@ Come \textit{operatore tecnico del Comune} voglio consultare lo storico delle ot
 \begin{itemize}[leftmargin=1.4em]
     \item \textbf{AC-US10-01:} Dato che è stata eseguita almeno un'ottimizzazione, quando l'utente apre la dashboard, allora il sistema mostra il registro delle esecuzioni con istante, esito, obiettivo, identificativo e investimento.
     \item \textbf{AC-US10-02:} Dato che il registro è visibile, quando l'utente consulta un'esecuzione, allora il sistema mostra istante, esito, obiettivo, identificativo e investimento; il dettaglio completo è disponibile nel dossier dell'ultimo risultato e tramite le API.
-    \item \textbf{AC-US10-03:} Dato che l'utente interroga lo storico tramite le API, quando richiede le esecuzioni di uno scenario, allora il sistema restituisce i dati di audit disponibili in sola lettura, senza consentire modifiche o cancellazioni dall'interfaccia.
+    \item \textbf{AC-US10-03:} Dato che l'utente interroga lo storico tramite le API, quando richiede le esecuzioni di uno scenario, allora il sistema restituisce i dati di audit disponibili in sola lettura, incluso lo snapshot completo (\texttt{snapshotId} = \texttt{scenarioId@catalogRevision}, candidati serializzati, revisione del catalogo memorizzata), senza consentire modifiche o cancellazioni dall'interfaccia.
     \item \textbf{AC-US10-04:} Dato che non esistono esecuzioni, quando l'utente apre il registro, allora il sistema mostra ``Nessuna esecuzione registrata''.
 \end{itemize}
 
@@ -161,14 +162,15 @@ Come \textit{operatore tecnico del Comune} voglio analizzare come cambia il port
 
 % ---------------------------------------------------------------- US-14
 \US{Proposta assistita dall'AI} \label{us:ai}
-Come \textit{operatore tecnico del Comune} voglio descrivere a parole l'obiettivo che ho in mente per ottenere una proposta preliminare di configurazione dello scenario, così da ridurre il tempo necessario a impostarla. \\ (Riferito a \RFref{rf:ai_proposta}; UC-13.)
+Come \textit{operatore tecnico del Comune} voglio conversare con l'Assistente AI in una sezione dedicata, descrivendo a parole l'obiettivo che ho in mente, per ottenere una proposta preliminare di configurazione dello scenario o la spiegazione di un risultato dallo snapshot del run, così da ridurre il tempo necessario a impostarla. \\ (Riferito a \RFref{rf:ai_proposta}; UC-13.)
 
 \paragraph{Criteri di accettazione:}
 \begin{itemize}[leftmargin=1.4em]
-    \item \textbf{AC-US14-01:} Dato che l'utente digita una richiesta in linguaggio naturale, quando invia la richiesta, allora il sistema restituisce una proposta con budget, obiettivo e insieme di candidati, corredata da motivazione, origine e segnalazioni.
+    \item \textbf{AC-US14-01:} Dato che l'utente digita in chat una richiesta in linguaggio naturale, quando invia la richiesta, allora il sistema la instrada per intento e restituisce una proposta con budget, obiettivo e insieme di candidati, corredata da motivazione, origine e segnalazioni, oppure la spiegazione dallo snapshot del run; le chiamate sono soggette a rate limit.
     \item \textbf{AC-US14-02:} Dato che il componente esterno non è configurato, quando l'utente invia la richiesta, allora il sistema produce comunque una proposta attraverso il motore a regole e ne indica esplicitamente l'origine.
     \item \textbf{AC-US14-03:} Dato che la proposta contiene identificativi non presenti nel catalogo, quando il sistema la elabora, allora li filtra e segnala l'evento nelle avvertenze.
-    \item \textbf{AC-US14-04:} Dato che l'utente non ha ancora approvato la proposta, quando consulta lo scenario, allora i parametri dello scenario corrente non sono stati modificati.
+    \item \textbf{AC-US14-04:} Dato che l'utente non ha ancora approvato la proposta, quando consulta lo scenario, allora i parametri dello scenario corrente non sono stati modificati; l'Assistente non scrive mai dati.
+    \item \textbf{AC-US14-05:} Dato che l'amministratore apre le Impostazioni AI, quando configura provider e chiavi con token amministratore, allora le chiavi restano lato server; senza token le scritture sono disabilitate.
 \end{itemize}
 
 % ---------------------------------------------------------------- US-15
@@ -184,13 +186,13 @@ Come \textit{operatore tecnico del Comune} voglio poter accettare, modificare o 
 \end{itemize}
 
 % ---------------------------------------------------------------- US-16
-\US{Registro di visualizzazione e stampa della relazione} \label{us:tema}
-Come \textit{utente} voglio scegliere il registro di lettura più adatto al contesto (Relazione o Sala operativa) e stampare la relazione del risultato per condividere il lavoro in riunione o in sede amministrativa. \\ (Riferito a \RFref{rf:tema}, \RFref{rf:risultati}; UC-15.)
+\US{Tema Chiaro/Scuro e stampa del documento} \label{us:tema}
+Come \textit{utente} voglio scegliere il tema più adatto al contesto (Chiaro o Scuro) e stampare il documento del risultato per condividere il lavoro in riunione o in sede amministrativa. \\ (Riferito a \RFref{rf:tema}, \RFref{rf:risultati}; UC-15.)
 
 \paragraph{Criteri di accettazione:}
 \begin{itemize}[leftmargin=1.4em]
-    \item \textbf{AC-US16-01:} Dato che l'utente attiva il cambio registro, quando il registro corrente è ``Relazione'', allora il sistema applica ``Sala operativa'' (e viceversa) mantenendo invariati layout e informazione.
-    \item \textbf{AC-US16-02:} Dato che l'utente ha selezionato un registro, quando chiude e riapre l'applicazione, allora il sistema mantiene la scelta; alla prima apertura usa la preferenza del sistema operativo.
+    \item \textbf{AC-US16-01:} Dato che l'utente attiva il cambio tema, quando il tema corrente è ``Chiaro'', allora il sistema applica ``Scuro'' (e viceversa) mantenendo invariati layout e informazione.
+    \item \textbf{AC-US16-02:} Dato che l'utente ha selezionato un tema, quando chiude e riapre l'applicazione, allora il sistema mantiene la scelta; alla prima apertura usa la preferenza del sistema operativo.
     \item \textbf{AC-US16-03:} Dato che l'utente richiede la stampa dal dossier o dal confronto, quando si apre il dialogo di stampa, allora il sistema prepara un documento a fondo chiaro con inchiostro scuro, senza navigazione e controlli, con tabelle e pannelli leggibili.
 \end{itemize}
 

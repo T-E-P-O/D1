@@ -7,9 +7,10 @@ Gli use case dettagliano le interazioni tra attori e sistema a partire dai requi
 \begin{itemize}[leftmargin=1.4em, itemsep=0.2em]
     \item \textbf{Operatore Tecnico} (attore primario): tecnico del Comune incaricato di consultare il catalogo, costruire gli scenari, eseguire le ottimizzazioni e analizzare risultati e motivazioni.
     \item \textbf{Decisore Comunale} (attore primario): soggetto (amministratore, dirigente o funzionario) che consulta i risultati, le spiegazioni e i confronti a supporto della decisione finale. Nell'attuale prototipo il ruolo coincide con quello dell'Operatore Tecnico, ma i contenuti sono progettati per essere fruiti anche da chi non ha configurato lo scenario.
-    \item \textbf{Assistente AI} (attore secondario, opzionale): componente che produce proposte di configurazione a partire da richieste in linguaggio naturale. Non calcola risultati e non applica modifiche.
+    \item \textbf{Assistente AI} (attore secondario, opzionale): componente conversazionale in sezione dedicata che instrada le richieste per intento, produce proposte di configurazione e spiega risultati dallo snapshot del run. Non calcola risultati, non scrive dati e non applica modifiche senza consenso.
+    \item \textbf{Amministratore} (attore primario, per le sole scritture): detentore del token amministratore lato server (\texttt{X-Admin-Token}) che abilita scritture sul catalogo, import e Impostazioni AI. Non esiste login utente né gestione dei ruoli (issue \#23 aperta, decisione di non introdurre il login prima dell'esame); senza token configurato le scritture sono disabilitate.
     \item \textbf{Motore di Ottimizzazione CP-SAT} (attore secondario): sistema che risolve il problema di ottimizzazione combinatoria.
-    \item \textbf{Servizio Mappe} (attore secondario): sistema esterno che fornisce le tessere cartografiche utilizzate per la vista geografica degli edifici.
+    \item \textbf{Servizio Mappe} (attore secondario): Google Maps come livello principale quando è presente una chiave configurata, OpenStreetMap come fallback o scelta manuale; nessun clustering, nessun dato catastale.
 \end{itemize}
 
 \subsection*{Diagrammi}
@@ -64,12 +65,12 @@ Le Figure~\ref{fig:uc-dati}, \ref{fig:uc-decisione} e \ref{fig:uc-analisi} ripor
 \textbf{Descrizione:}
 \begin{enumerate}[leftmargin=1.6em, itemsep=0.1em]
     \item L'utente apre la pagina ``Mappa''.
-    \item Il sistema mostra la cartografia, i marcatori degli edifici e l'elenco accessibile degli stessi.
+    \item Il sistema mostra la cartografia (Google Maps se è presente una chiave, altrimenti OpenStreetMap, anche per scelta manuale; nessun clustering e nessun dato catastale), i marcatori degli edifici e l'elenco accessibile degli stessi.
     \item Il sistema codifica lo stato di ciascun edificio rispetto all'ultimo risultato tramite colore, contorno e etichetta testuale, e dimensiona il marcatore in base all'investimento.
     \item L'utente cerca un edificio oppure lo seleziona dall'elenco o dalla mappa.
     \item Il sistema mostra il dettaglio dell'edificio: indirizzo, comune, tipologia, superficie, stato e interventi associati.
 \end{enumerate}
-\textbf{Estensioni:} il cambio di registro (UC-15) aggiorna anche la cartografia di base; l'utente può passare alla pagina ``Interventi'' per filtrare le opzioni dell'edificio selezionato.\par
+\textbf{Estensioni:} il cambio tema Chiaro/Scuro (UC-15) aggiorna anche la cartografia di base; l'utente può passare alla pagina ``Interventi'' per filtrare le opzioni dell'edificio selezionato.\par
 \textbf{Eccezioni:} se il servizio cartografico non è disponibile, il sistema mantiene utilizzabile l'elenco accessibile degli edifici e segnala il problema; se un edificio non ha coordinate, non compare sulla mappa ma resta nell'elenco.
 
 % ---------------------------------------------------------------- UC-03
@@ -93,19 +94,19 @@ Le Figure~\ref{fig:uc-dati}, \ref{fig:uc-decisione} e \ref{fig:uc-analisi} ripor
 \subsection*{Use Case UC-04: Importare dati di catalogo da CSV}
 \textbf{Requisiti collegati:} \RFref{rf:import_csv}, \RFref{rf:provenienza}.\par
 \textbf{Attore primario:} Operatore Tecnico.\par
-\textbf{Precondizioni:} l'utente dispone di un file CSV conforme al formato richiesto.\par
-\textbf{Postcondizioni:} le sole righe valide sono state inserite nel catalogo con provenienza sintetica; le righe scartate sono state riportate con la motivazione.\par
+\textbf{Precondizioni:} l'utente dispone di un file CSV di soli edifici conforme al formato richiesto e, per la conferma, del token amministratore (\texttt{X-Admin-Token}).\par
+\textbf{Postcondizioni:} le sole righe valide sono state salvate come dataset nominato, attivabile in transazione, con provenienza dichiarata; le righe scartate sono state riportate con la motivazione; è possibile tornare al dataset demo.\par
 \textbf{Descrizione:}
 \begin{enumerate}[leftmargin=1.6em, itemsep=0.1em]
     \item L'utente apre la pagina ``Import'' e incolla il contenuto CSV oppure trascina un file.
     \item L'utente avvia la validazione.
     \item Il sistema analizza il contenuto senza scrivere sul database e mostra il riepilogo (righe valide, righe con errori, righe totali) e la tabella degli errori.
     \item L'utente esamina le righe scartate e, se necessario, corregge il CSV e rivalida.
-    \item L'utente conferma l'importazione dei soli record validi.
+    \item L'utente, con token amministratore, dichiara la provenienza, nomina il dataset e conferma l'importazione dei soli record validi; il dataset è salvato e attivabile in transazione.
     \item Il sistema inserisce i record, restituisce il numero di record inseriti e scartati, il dettaglio degli scarti e l'eventuale segnalazione di riconciliazione.
 \end{enumerate}
-\textbf{Estensioni:} l'utente può caricare un contenuto di esempio per verificare il formato; può azzerare il contenuto e ricominciare; al termine può passare alla pagina ``Edifici'' per consultare il catalogo aggiornato.\par
-\textbf{Eccezioni:} se l'header è incompleto, il sistema elenca i campi mancanti e non avvia la validazione; se una riga contiene un valore malformato, viene scartata con motivazione esplicita e non convertita in zero; se l'identificativo è duplicato, la riga viene rifiutata; se l'importazione viene richiesta senza una validazione con almeno una riga valida, il sistema la impedisce.
+\textbf{Estensioni:} l'utente può caricare un contenuto di esempio per verificare il formato; può azzerare il contenuto e ricominciare; può attivare il dataset importato oppure tornare al dataset demo; al termine può passare alla pagina ``Edifici'' per consultare il catalogo aggiornato.\par
+\textbf{Eccezioni:} se l'header è incompleto, il sistema elenca i campi mancanti e non avvia la validazione; se una riga contiene un valore malformato, viene scartata con motivazione esplicita e non convertita in zero; se l'identificativo è duplicato, la riga viene rifiutata; se l'importazione viene richiesta senza una validazione con almeno una riga valida, il sistema la impedisce; senza token amministratore configurato o valido la conferma è rifiutata e le scritture restano disabilitate; i dati reali sono rifiutati senza autorizzazione (issue \#35 aperta).
 
 % ---------------------------------------------------------------- UC-05
 \subsection*{Use Case UC-05: Configurare uno scenario di ottimizzazione}
@@ -141,13 +142,13 @@ Le Figure~\ref{fig:uc-dati}, \ref{fig:uc-decisione} e \ref{fig:uc-analisi} ripor
 \textbf{Descrizione:}
 \begin{enumerate}[leftmargin=1.6em, itemsep=0.1em]
     \item L'utente apre la sezione ``Vincoli applicati''.
-    \item Il sistema mostra i vincoli correnti raggruppati per tipo (incompatibilità, prerequisiti, numero massimo).
-    \item L'utente aggiunge una coppia di opzioni incompatibili, una relazione di prerequisito oppure un limite numerico su un sottoinsieme.
+    \item Il sistema mostra i vincoli correnti raggruppati per tipo (inclusione/esclusione forzata, incompatibilità, prerequisiti, numero massimo).
+    \item L'utente imposta, per singolo candidato, l'inclusione o l'esclusione forzata (presenti in API e interfaccia) oppure un limite numerico su un sottoinsieme; incompatibilità e prerequisiti sono definibili solo tramite API.
     \item Il sistema valida il vincolo rispetto al catalogo e allo scenario e lo mostra nella lista.
     \item L'utente può rimuovere un vincolo precedentemente aggiunto.
 \end{enumerate}
 \textbf{Estensioni:} se un vincolo rende il problema inammissibile, il sistema lo segnala e propone la diagnostica; l'utente può rimuoverlo e rieseguire l'ottimizzazione.\par
-\textbf{Nota di realizzazione:} nel prototipo demo i vincoli sono precaricati e mostrati in sola lettura; le interazioni descritte rappresentano il comportamento previsto dalla baseline e saranno allineate nel D2.
+\textbf{Nota di realizzazione:} nell'interfaccia l'inclusione/esclusione forzata è impostabile per candidato, mentre incompatibilità e prerequisiti sono mostrati in sola lettura e l'interfaccia invia liste vuote per tali vincoli, definibili solo tramite API.
 \textbf{Eccezioni:} se viene introdotto un ciclo di prerequisiti, il sistema lo segnala; se il numero massimo non è positivo o fa riferimento a opzioni inesistenti, il vincolo viene rifiutato; se i vincoli vengono modificati dopo un'ottimizzazione, il risultato precedente non è più valido per lo scenario corrente e il sistema lo rende evidente.
 
 % ---------------------------------------------------------------- UC-07
@@ -182,9 +183,9 @@ Le Figure~\ref{fig:uc-dati}, \ref{fig:uc-decisione} e \ref{fig:uc-analisi} ripor
     \item Il sistema mostra gli indicatori aggregati, l'impiego del budget e l'allocazione dell'investimento per edificio.
     \item Il sistema mostra la tabella degli interventi selezionati con la motivazione di ciascuno.
     \item L'utente apre la sezione ``Perché questa soluzione?'', consulta il riepilogo per famiglia di causa ed esplora le motivazioni delle opzioni escluse con filtri e ricerca.
-    \item L'utente può salvare il risultato in A o B (UC-10), aprire il confronto (UC-11) o stampare la relazione (UC-15).
+    \item L'utente usa il planner a timeline del dossier per ripartire manualmente, a valle del risultato, gli interventi selezionati (assunzione dichiarata; il solver resta mono-periodo), può salvare il risultato in A o B (UC-10), aprire il confronto (UC-11) o stampare il documento (UC-15).
 \end{enumerate}
-\textbf{Estensioni:} l'utente può duplicare uno scenario A o B come what-if e tornare allo Scenario Builder per una nuova configurazione; può filtrare le motivazioni per ``Barriere locali'', ``Causa non determinata'' e ``Selezionati''; può esportare la relazione tramite la stampa del browser.\par
+\textbf{Estensioni:} l'utente può duplicare uno scenario A o B come what-if e tornare allo Scenario Builder per una nuova configurazione; può filtrare le motivazioni per ``Barriere locali'', ``Causa non determinata'' e ``Selezionati''; può esportare il documento tramite la stampa del browser.\par
 \textbf{Eccezioni:} se non esiste alcun risultato, il sistema mostra uno stato vuoto con l'azione ``Configura uno scenario''; se il risultato è stato prodotto con uno stato non ottimo, il dossier lo evidenzia e invita a leggerne la diagnostica; se i dati di audit non sono disponibili, il sistema mostra i campi mancanti senza inventarli.
 
 % ---------------------------------------------------------------- UC-09
@@ -198,7 +199,7 @@ Le Figure~\ref{fig:uc-dati}, \ref{fig:uc-decisione} e \ref{fig:uc-analisi} ripor
     \item L'utente apre la ``Dashboard''.
     \item Il sistema mostra il registro delle esecuzioni dello scenario con istante, esito, obiettivo, identificativo e investimento.
     \item L'utente consulta l'esecuzione registrata; il dettaglio completo del risultato è disponibile nel dossier dell'ultimo risultato e, per tutte le esecuzioni, tramite le API.
-    \item Il sistema espone i dati di audit in sola lettura e non consente di modificare o cancellare le esecuzioni dall'interfaccia.
+    \item Il sistema espone i dati di audit in sola lettura, incluso lo snapshot completo del run (\texttt{snapshotId} = \texttt{scenarioId@catalogRevision}, candidati serializzati, revisione del catalogo memorizzata), e non consente di modificare o cancellare le esecuzioni dall'interfaccia.
 \end{enumerate}
 \textbf{Estensioni:} l'utente può usare il registro per riconoscere un'esecuzione precedente e ricostruirne il contesto prima di un nuovo calcolo; le analisi di sensibilità non compaiono nel registro.\par
 \textbf{Eccezioni:} se non esistono esecuzioni, il sistema mostra ``Nessuna esecuzione registrata''; se il registro non è raggiungibile, mostra un errore con ``Riprova'' senza compromettere l'ultimo risultato disponibile.
@@ -260,18 +261,18 @@ Le Figure~\ref{fig:uc-dati}, \ref{fig:uc-decisione} e \ref{fig:uc-analisi} ripor
 \subsection*{Use Case UC-13: Ottenere una proposta assistita dall'AI}
 \textbf{Requisiti collegati:} \RFref{rf:ai_proposta}.\par
 \textbf{Attori:} Operatore Tecnico (primario); Assistente AI (secondario, opzionale).\par
-\textbf{Precondizioni:} l'utente si trova nello Scenario Builder.\par
+\textbf{Precondizioni:} l'utente si trova nella sezione dedicata Assistente AI oppure nello Scenario Builder.\par
 \textbf{Postcondizioni:} il sistema ha mostrato una proposta di configurazione non applicata, corredata di origine, motivazione, eventuali informazioni mancanti e avvertenze.\par
 \textbf{Descrizione:}
 \begin{enumerate}[leftmargin=1.6em, itemsep=0.1em]
-    \item L'utente apre il pannello ``Assistente AI''.
+    \item L'utente apre la sezione dedicata ``Assistente AI'' (chat conversazionale con instradamento per intento).
     \item Il sistema mostra lo stato dell'integrazione (``LLM attivo'', ``Modalità locale'' oppure ``Stato AI non disponibile'') e le note del provider.
-    \item L'utente descrive lo scenario desiderato in linguaggio naturale e invia la richiesta.
+    \item L'utente descrive lo scenario desiderato in linguaggio naturale, oppure chiede la spiegazione di un risultato, e invia la richiesta; le chiamate sono soggette a rate limit.
     \item Il sistema inoltra la richiesta al motore a regole oppure, se configurato, al modello linguistico esterno.
-    \item Il sistema mostra la proposta con budget, obiettivo, candidati proposti, motivazione, origine e segnalazioni.
+    \item Il sistema mostra la proposta con budget, obiettivo, candidati proposti, motivazione, origine e segnalazioni, oppure la spiegazione costruita a partire dallo snapshot del run.
 \end{enumerate}
-\textbf{Estensioni:} se il modello esterno non è raggiungibile o restituisce una risposta non conforme, il sistema ricade sul motore a regole e lo segnala con l'indicazione ``LLM (fallback locale)''; l'utente può consultare le note del provider per capire perché l'LLM non è attivo.\par
-\textbf{Eccezioni:} se la richiesta è vuota, il sistema non la invia; se il provider non è configurato, la proposta viene comunque prodotta localmente; se la proposta contiene identificativi sconosciuti, il sistema li filtra e avverte l'utente; se la chiamata fallisce, il sistema mostra un errore e non modifica lo scenario.
+\textbf{Estensioni:} nelle Impostazioni AI l'amministratore, con token, configura più provider e chiavi conservate lato server; se il modello esterno non è raggiungibile o restituisce una risposta non conforme, il sistema ricade sul motore a regole e lo segnala con l'indicazione ``LLM (fallback locale)''; l'utente può consultare le note del provider per capire perché l'LLM non è attivo.\par
+\textbf{Eccezioni:} se la richiesta è vuota, il sistema non la invia; se il provider non è configurato, la proposta viene comunque prodotta localmente; se la proposta contiene identificativi sconosciuti, il sistema li filtra e avverte l'utente; se la chiamata fallisce o supera il rate limit, il sistema mostra un errore e non modifica lo scenario; l'Assistente non scrive mai dati e la proposta non è mai applicata senza consenso.
 
 % ---------------------------------------------------------------- UC-14
 \subsection*{Use Case UC-14: Approvare o rifiutare la proposta AI}
@@ -291,18 +292,18 @@ Le Figure~\ref{fig:uc-dati}, \ref{fig:uc-decisione} e \ref{fig:uc-analisi} ripor
 \textbf{Eccezioni:} se la proposta contiene un budget non valido, il sistema non la applica e mostra l'errore; se l'utente chiude il pannello senza scegliere, la proposta non viene applicata.
 
 % ---------------------------------------------------------------- UC-15
-\subsection*{Use Case UC-15: Cambiare registro e stampare la relazione}
+\subsection*{Use Case UC-15: Cambiare tema Chiaro/Scuro e stampare il documento}
 \textbf{Requisiti collegati:} \RFref{rf:tema}, \RFref{rf:risultati}.\par
 \textbf{Attore primario:} Operatore Tecnico.\par
 \textbf{Precondizioni:} l'utente si trova in una pagina dell'applicazione.\par
-\textbf{Postcondizioni:} il registro visivo è stato cambiato e conservato, oppure la relazione è stata inviata alla stampa con fondo chiaro e inchiostro scuro.\par
+\textbf{Postcondizioni:} il tema Chiaro/Scuro è stato cambiato e conservato, oppure il documento è stato inviato alla stampa con fondo chiaro e inchiostro scuro.\par
 \textbf{Descrizione:}
 \begin{enumerate}[leftmargin=1.6em, itemsep=0.1em]
-    \item L'utente attiva il comando di cambio registro nella fascia di stato oppure dalla palette dei comandi rapidi.
-    \item Il sistema applica il registro scelto (``Relazione'' o ``Sala operativa'') mantenendo invariato il layout e l'informazione.
+    \item L'utente attiva il comando di cambio tema nella fascia di stato oppure dalla palette dei comandi rapidi.
+    \item Il sistema applica il tema scelto (``Chiaro'' o ``Scuro'') mantenendo invariato il layout e l'informazione.
     \item Il sistema conserva la scelta per le sessioni successive e usa la preferenza del sistema operativo alla prima apertura.
-    \item L'utente richiede la stampa della relazione dal dossier del risultato o dal confronto.
+    \item L'utente richiede la stampa del documento dal dossier del risultato o dal confronto.
     \item Il sistema prepara la stampa con fondo chiaro e inchiostro scuro, nascondendo navigazione e controlli e mantenendo leggibili tabelle e pannelli.
 \end{enumerate}
-\textbf{Estensioni:} il registro può essere cambiato anche dalla palette dei comandi rapidi; la stampa può essere annullata dall'utente nel dialogo del browser.\par
+\textbf{Estensioni:} il tema può essere cambiato anche dalla palette dei comandi rapidi; la stampa può essere annullata dall'utente nel dialogo del browser.\par
 \textbf{Eccezioni:} se l'archiviazione locale non è disponibile, il sistema usa la preferenza del sistema operativo per la sessione corrente; se non è disponibile un risultato o un confronto, il comando di stampa del dossier non è mostrato, mentre il comando rapido di stampa resta disponibile e stampa la pagina corrente.

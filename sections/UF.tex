@@ -14,7 +14,7 @@ Associato alle user story \USref{us:edifici}, \USref{us:mappa}, \USref{us:interv
     \label{figuf:dati}
 \end{figure}
 
-La Figura~\ref{figuf:dati} mostra il percorso di consultazione del catalogo e di importazione. L'utente consulta edifici e interventi, applica filtri e, se servono nuovi dati, apre la pagina di importazione: la validazione non modifica il database e l'importazione viene confermata solo dopo aver esaminato le righe scartate. Il flusso termina con la consultazione del catalogo aggiornato.
+La Figura~\ref{figuf:dati} mostra il percorso di consultazione del catalogo e di importazione. L'utente consulta edifici e interventi, applica filtri e, se servono nuovi dati, apre la pagina di importazione: la validazione non modifica il database e l'importazione dei soli edifici viene confermata, con token amministratore, solo dopo aver esaminato le righe scartate: il dataset è salvato, nominato e attivabile in transazione, con provenienza dichiarata, dati reali rifiutati senza autorizzazione e ritorno possibile alla demo. Il flusso termina con la consultazione del catalogo aggiornato.
 
 % ---------------------------------------------------------------- UF-02
 \UF{Configurazione dello scenario, proposta AI e approvazione umana} \label{uf:scenario}
@@ -27,10 +27,10 @@ Associato alle user story \USref{us:scenario}, \USref{us:vincoli}, \USref{us:ai}
     \label{figuf:scenario}
 \end{figure}
 
-La Figura~\ref{figuf:scenario} mostra il percorso principale dell'operatore tecnico, dalla configurazione dello scenario alla richiesta di ottimizzazione. Il flusso esplicita il punto di approvazione umana della proposta AI: la proposta non viene mai applicata automaticamente, e anche dopo l'applicazione è l'utente a decidere se eseguire il solver.
+La Figura~\ref{figuf:scenario} mostra il percorso principale dell'operatore tecnico, dalla configurazione dello scenario alla richiesta di ottimizzazione, inclusa la conversazione con l'Assistente AI in sezione dedicata (instradamento per intento, spiegazione dallo snapshot del run, fallback a regole, rate limit). Il flusso esplicita il punto di approvazione umana della proposta AI: la proposta non viene mai applicata senza consenso e l'Assistente non scrive mai dati; anche dopo l'applicazione è l'utente a decidere se eseguire il solver.
 
 % ---------------------------------------------------------------- UF-03
-\UF{Esecuzione dell'ottimizzazione, dossier e stampa della relazione} \label{uf:ottimizzazione}
+\UF{Esecuzione dell'ottimizzazione, dossier e stampa del documento} \label{uf:ottimizzazione}
 Associato alle user story \USref{us:ottimizza}, \USref{us:risultato}, \USref{us:spiegazioni}, \USref{us:tema} e ai requisiti funzionali \RFref{rf:ottimizzazione}, \RFref{rf:risultati}, \RFref{rf:spiegazioni}, \RFref{rf:tema}; use case UC-07, UC-08, UC-15.
 
 \begin{figure}[H]
@@ -40,7 +40,7 @@ Associato alle user story \USref{us:ottimizza}, \USref{us:risultato}, \USref{us:
     \label{figuf:ottimizzazione}
 \end{figure}
 
-La Figura~\ref{figuf:ottimizzazione} mostra il percorso di esecuzione dell'ottimizzazione e di lettura del dossier: l'utente richiede il calcolo, legge lo stato del solver e la fascia di audit, consulta gli interventi selezionati e le motivazioni, esplora le esclusioni e, se serve, stampa la relazione con fondo chiaro e inchiostro scuro. In caso di esito non risolutivo il flusso conduce alla diagnostica invece che a un portafoglio presentato come definitivo.
+La Figura~\ref{figuf:ottimizzazione} mostra il percorso di esecuzione dell'ottimizzazione e di lettura del dossier: l'utente richiede il calcolo, legge lo stato del solver e la fascia di audit, consulta gli interventi selezionati e le motivazioni, esplora le esclusioni, ripartisce manualmente gli interventi con il planner a timeline post-risultato e, se serve, stampa il documento con fondo chiaro e inchiostro scuro. In caso di esito non risolutivo il flusso conduce alla diagnostica invece che a un portafoglio presentato come definitivo.
 
 % ---------------------------------------------------------------- UF-04
 \UF{Costruzione di alternative A/B, confronto e what-if} \label{uf:confronto}

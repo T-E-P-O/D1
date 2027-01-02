@@ -1,31 +1,31 @@
 \section{Design Front-end}
 \label{sec:design}
 
-\textbf{Premessa.} In questa sezione sono illustrate le specifiche visuali, i wireframe e le tavole grafiche del design system ``Strumento Civico'' per l'interfaccia di \textbf{TEPO}. I design board e i mockup di riferimento --- allestiti su Canva a partire dalle linee guida editoriali dello strumento civico --- costituiscono il riferimento visuale della baseline per i requisiti e la matrice di tracciabilità, garantendo la separazione tra la progettazione visuale/UX e le schermate di collaudo che verranno integrate nel D2. Nelle figure seguenti sono illustrate le composizioni di interfaccia nel registro \emph{Relazione} e nel registro \emph{Sala operativa}.
+\textbf{Premessa.} In questa sezione sono illustrate le specifiche visuali del design system ``Strumento Civico'' per l'interfaccia di \textbf{TEPO}. Le figure sono schermate reali del frontend finale, acquisite il 2 gennaio 2027 sul dataset demo con dati sintetici: non sono tavole di progettazione né composizioni simulate. Il principio dello strumento è: «L'AI propone. L'utente confronta. Il Comune decide.» Nelle figure seguenti l'interfaccia è mostrata nei temi \emph{Chiaro} e \emph{Scuro}, con i nomi usati nell'interfaccia stessa.
 
-Tutte le schermate adottano lo stesso insieme di regole visive: una fascia di stato con i numeri di sintesi, un indice numerato raggruppato in \emph{Decisione} e \emph{Dati}, filetti da un pixel, titoli editoriali, micro-etichette e cifre tabellari. I due registri di lettura --- \emph{Relazione} (carta) e \emph{Sala operativa} (grafite) --- condividono layout e informazione e cambiano soltanto il materiale cromatico e tipografico. Le immagini non dimostrano da sole il soddisfacimento di requisiti non funzionali come compatibilità o prestazioni: quei requisiti sono verificati con le modalità descritte nella Sezione~\ref{sec:RNF}.
+Tutte le schermate adottano lo stesso insieme di regole visive: una fascia di stato con i numeri di sintesi, un indice numerato di 11 sezioni raggruppato in \emph{Decisione} (01 Dashboard, 02 Scenario, 03 Risultato, 04 Confronto, 05 Sensibilità), \emph{Dati} (06 Edifici, 07 Interventi, 08 Mappa, 09 Import), \emph{Assistente} (10 Assistente AI) e \emph{Amministrazione} (11 Impostazioni AI), filetti da un pixel, titoli editoriali, micro-etichette e cifre tabellari. I due temi --- \emph{Chiaro} e \emph{Scuro} --- condividono layout e informazione e cambiano soltanto il materiale cromatico e tipografico. Le immagini non dimostrano da sole il soddisfacimento di requisiti non funzionali come compatibilità o prestazioni: quei requisiti sono verificati con le modalità descritte nella Sezione~\ref{sec:RNF}.
 
 \subsection{Shell, navigazione e Dashboard}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.95\linewidth]{img/dashboard-relazione.png}
-    \caption{MU-Fig.1 --- Shell dell'applicazione e Dashboard nel registro Relazione.}
+    \includegraphics[width=0.95\linewidth]{img/dashboard-chiaro.png}
+    \caption{MU-Fig.1 --- Shell dell'applicazione e Dashboard in tema Chiaro (schermata reale del frontend finale, dati sintetici demo, 2 gennaio 2027).}
     \label{fig:shell}
 \end{figure}
 
-La Figura~\ref{fig:shell} mostra la shell comune a tutte le pagine e la dashboard iniziale. La \emph{fascia di stato} espone in modo permanente lo stanziamento, il rapporto tra interventi selezionati e candidati, il risparmio annuo, la CO\textsubscript{2} evitata, l'ultimo scenario o risultato, il comando dei comandi rapidi (\texttt{Ctrl/Cmd + K}), il cambio registro e il timbro \textbf{DEMO --- dati sintetici}. L'\emph{indice numerato} a sinistra raggruppa le sezioni in \textbf{Decisione} (Dashboard, Scenario, Risultato, Confronto, Sensibilità) e \textbf{Dati} (Edifici, Interventi, Mappa, Import); in fondo è presente il pannello \textbf{Sessione A/B} con l'occupazione degli slot e il comando ``Reimposta sessione''. La \emph{dashboard} riporta il manifesto dello strumento (``L'AI propone. L'utente confronta. Il Comune decide.''), il percorso decisionale in quattro passi, il dossier dell'ultimo risultato, il registro delle ultime esecuzioni e gli indicatori del catalogo.
+La Figura~\ref{fig:shell} mostra la shell comune a tutte le pagine e la dashboard iniziale. La \emph{fascia di stato} espone in modo permanente lo stanziamento, il rapporto tra interventi selezionati e candidati, il risparmio annuo, la CO\textsubscript{2} evitata, l'ultimo scenario o risultato, il comando dei comandi rapidi (\texttt{Ctrl/Cmd + K}), il cambio tema Chiaro/Scuro e il timbro \textbf{DEMO --- dati sintetici}. L'\emph{indice numerato} a sinistra presenta le 11 sezioni raggruppate in \textbf{Decisione} (01 Dashboard, 02 Scenario, 03 Risultato, 04 Confronto, 05 Sensibilità), \textbf{Dati} (06 Edifici, 07 Interventi, 08 Mappa, 09 Import), \textbf{Assistente} (10 Assistente AI) e \textbf{Amministrazione} (11 Impostazioni AI); in fondo è presente il pannello \textbf{Sessione A/B} con l'occupazione degli slot e il comando ``Reimposta sessione''. La \emph{dashboard} riporta il manifesto dello strumento (``L'AI propone. L'utente confronta. Il Comune decide.''), il percorso decisionale in quattro passi, il dossier dell'ultimo risultato, il registro delle ultime esecuzioni e gli indicatori del catalogo.
 
 Collegamenti principali: \RFref{rf:catalogo_edifici}, \RFref{rf:config_scenario}, \RFref{rf:ottimizzazione}, \RFref{rf:risultati}, \RFref{rf:storico}, \RFref{rf:scenari_salvati}, \RFref{rf:tema}, \RFref{rf:provenienza}; UC-01, UC-05, UC-07, UC-08, UC-09, UC-15; US-01, US-05, US-07, US-08, US-10, US-11, US-16, US-17.
 
-\subsection{Registro Sala operativa}
+\subsection{Tema Scuro}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.95\linewidth]{img/dashboard-sala-operativa.png}
-    \caption{MU-Fig.2 --- La stessa dashboard nel registro Sala operativa.}
-    \label{fig:sala-operativa}
+    \includegraphics[width=0.95\linewidth]{img/dashboard-scuro.png}
+    \caption{MU-Fig.2 --- La stessa dashboard in tema Scuro (schermata reale del frontend finale, dati sintetici demo, 2 gennaio 2027).}
+    \label{fig:tema-scuro}
 \end{figure}
 
-La Figura~\ref{fig:sala-operativa} mostra lo stesso contenuto della Figura~\ref{fig:shell} nel registro \emph{Sala operativa}: layout e informazione non cambiano, cambia il materiale cromatico. Il registro può essere cambiato dalla fascia di stato o dalla palette dei comandi rapidi, viene conservato tra le sessioni e alla prima apertura segue la preferenza del sistema operativo. In stampa il sistema impone uno sfondo chiaro con inchiostro scuro ed elimina navigazione e controlli.
+La Figura~\ref{fig:tema-scuro} mostra lo stesso contenuto della Figura~\ref{fig:shell} in tema \emph{Scuro}: layout e informazione non cambiano, cambia il materiale cromatico. Il tema può essere cambiato dalla fascia di stato o dalla palette dei comandi rapidi, viene conservato tra le sessioni e alla prima apertura segue la preferenza del sistema operativo. In stampa il sistema impone uno sfondo chiaro con inchiostro scuro ed elimina navigazione e controlli.
 
 Collegamenti principali: \RFref{rf:tema}, \RFref{rf:risultati}; UC-15; US-16.
 
@@ -33,7 +33,7 @@ Collegamenti principali: \RFref{rf:tema}, \RFref{rf:risultati}; UC-15; US-16.
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.95\linewidth]{img/edifici.png}
-    \caption{MU-Fig.3 --- Catalogo degli edifici con filtri, indicatori e provenienza del dato.}
+    \caption{MU-Fig.3 --- Catalogo degli edifici con filtri, indicatori e provenienza del dato (schermata reale del frontend finale, dati sintetici demo, 2 gennaio 2027).}
     \label{fig:edifici}
 \end{figure}
 
@@ -45,7 +45,7 @@ Collegamenti principali: \RFref{rf:catalogo_edifici}, \RFref{rf:provenienza}; UC
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.95\linewidth]{img/interventi.png}
-    \caption{MU-Fig.4 --- Catalogo degli interventi con filtri combinabili e stato nello scenario.}
+    \caption{MU-Fig.4 --- Catalogo degli interventi con filtri combinabili e stato nello scenario (schermata reale del frontend finale, dati sintetici demo, 2 gennaio 2027).}
     \label{fig:interventi}
 \end{figure}
 
@@ -57,11 +57,11 @@ Collegamenti principali: \RFref{rf:catalogo_interventi}, \RFref{rf:filtri_interv
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.95\linewidth]{img/scenario.png}
-    \caption{MU-Fig.5 --- Scenario Builder: parametri, vincoli, ledger dei candidati e riepilogo.}
+    \caption{MU-Fig.5 --- Scenario Builder: parametri, vincoli, ledger dei candidati e riepilogo (schermata reale del frontend finale, dati sintetici demo, 2 gennaio 2027).}
     \label{fig:scenario}
 \end{figure}
 
-La Figura~\ref{fig:scenario} mostra lo \emph{Scenario Builder}, articolato in due colonne. A sinistra sono presenti i parametri dello scenario (scelta dello slot di salvataggio, budget, obiettivo, numero massimo di interventi previsto dal vincolo di \RFref{rf:vincoli_scenario}), i vincoli applicati con il badge di sola lettura e la possibilità di richiedere l'assistenza AI; a destra il ledger dei candidati, con ricerca, caricamento del set demo, selezione e deselezione rapida, costo e beneficio per opzione, e il riepilogo fisso con costo selezionato, budget, residuo e comando ``Ottimizza portafoglio''. Il badge ``Salvataggio non attivo'' o ``Salvataggio in Scenario A/B'' indica lo slot scelto.
+La Figura~\ref{fig:scenario} mostra lo \emph{Scenario Builder}, articolato in due colonne. A sinistra sono presenti i parametri dello scenario (scelta dello slot di salvataggio, budget, obiettivo, numero massimo di interventi previsto dal vincolo di \RFref{rf:vincoli_scenario}), i vincoli applicati e il collegamento alla sezione Assistente AI; l'inclusione/esclusione forzata è impostabile per singolo candidato in interfaccia e via API, mentre incompatibilità e prerequisiti sono in sola lettura in interfaccia (liste vuote inviate dall'interfaccia, definibili solo via API); a destra il ledger dei candidati, con ricerca, caricamento del set demo, selezione e deselezione rapida, costo e beneficio per opzione, e il riepilogo fisso con costo selezionato, budget, residuo e comando ``Ottimizza portafoglio''. Il badge ``Salvataggio non attivo'' o ``Salvataggio in Scenario A/B'' indica lo slot scelto.
 
 Collegamenti principali: \RFref{rf:config_scenario}, \RFref{rf:vincoli_scenario}, \RFref{rf:candidati}, \RFref{rf:ai_proposta}, \RFref{rf:ai_approvazione}, \RFref{rf:scenari_salvati}; UC-05, UC-06, UC-13, UC-14, UC-10; US-05, US-06, US-11, US-14, US-15.
 
@@ -69,11 +69,11 @@ Collegamenti principali: \RFref{rf:config_scenario}, \RFref{rf:vincoli_scenario}
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.95\linewidth]{img/risultato.png}
-    \caption{MU-Fig.6 --- Dossier del portafoglio proposto: audit, indicatori, selezionati e allocazione.}
+    \caption{MU-Fig.6 --- Dossier del portafoglio proposto: audit, indicatori, selezionati, allocazione e planner a timeline (schermata reale del frontend finale, dati sintetici demo, 2 gennaio 2027).}
     \label{fig:risultato}
 \end{figure}
 
-La Figura~\ref{fig:risultato} mostra il dossier del risultato. In alto sono presenti i comandi per salvare in A o B, duplicare come what-if, confrontare e stampare, insieme ai badge dello stato del solver; segue la fascia di audit con identificativo dell'esecuzione, hash del problema, istante, stato del solver, prova di ottimalità e stato del tie-break. Il dossier riporta poi sei indicatori aggregati, la tabella degli interventi selezionati con la motivazione di ciascuno, l'impiego del budget, l'allocazione dell'investimento per edificio e la sezione ``Perché questa soluzione?'' con il riepilogo delle motivazioni e l'esploratore delle opzioni escluse.
+La Figura~\ref{fig:risultato} mostra il dossier del risultato. In alto sono presenti i comandi per salvare in A o B, duplicare come what-if, confrontare e stampare, insieme ai badge dello stato del solver; segue la fascia di audit con identificativo dell'esecuzione, hash del problema, istante, stato del solver, prova di ottimalità e stato del tie-break. Il dossier riporta poi sei indicatori aggregati, la tabella degli interventi selezionati con la motivazione di ciascuno, l'impiego del budget, l'allocazione dell'investimento per edificio, il planner a timeline per la ripartizione manuale post-risultato degli interventi selezionati (assunzione dichiarata; il solver resta mono-periodo) e la sezione ``Perché questa soluzione?'' con il riepilogo delle motivazioni e l'esploratore delle opzioni escluse.
 
 Collegamenti principali: \RFref{rf:risultati}, \RFref{rf:spiegazioni}, \RFref{rf:storico}; UC-07, UC-08, UC-10, UC-11, UC-15; US-07, US-08, US-09, US-11, US-12, US-16.
 
@@ -81,7 +81,7 @@ Collegamenti principali: \RFref{rf:risultati}, \RFref{rf:spiegazioni}, \RFref{rf
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.95\linewidth]{img/confronto.png}
-    \caption{MU-Fig.7 --- Confronto tra Scenario A e Scenario B con delta calcolati come B $-$ A.}
+    \caption{MU-Fig.7 --- Confronto tra Scenario A e Scenario B con delta calcolati come B $-$ A (schermata reale del frontend finale, dati sintetici demo, 2 gennaio 2027).}
     \label{fig:confronto}
 \end{figure}
 
@@ -93,11 +93,11 @@ Collegamenti principali: \RFref{rf:confronto}, \RFref{rf:scenari_salvati}; UC-11
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.95\linewidth]{img/mappa.png}
-    \caption{MU-Fig.8 --- Mappa degli edifici con legenda, elenco accessibile e dettaglio dell'edificio.}
+    \caption{MU-Fig.8 --- Mappa degli edifici con legenda, elenco accessibile e dettaglio dell'edificio; in figura il livello OpenStreetMap, mentre in demo con chiave configurata il livello principale è Google Maps (schermata reale del frontend finale, dati sintetici demo, 2 gennaio 2027).}
     \label{fig:mappa}
 \end{figure}
 
-La Figura~\ref{fig:mappa} mostra la mappa degli edifici. La cartografia di base cambia in funzione del registro; i marcatori hanno dimensione proporzionale all'investimento e stato codificato con colore, contorno e etichetta testuale (con interventi selezionati, selezionati ed esclusi, solo esclusi, non valutato). A destra sono presenti la ricerca, l'elenco accessibile degli edifici con lo stato e il pannello di dettaglio dell'edificio selezionato. La legenda e l'attribuzione cartografica sono sempre visibili.
+La Figura~\ref{fig:mappa} mostra la mappa degli edifici, qui sul livello OpenStreetMap. In demo, quando è presente una chiave configurata, il livello principale è Google Maps; OpenStreetMap resta fallback e scelta manuale. Non è previsto clustering dei marcatori e non è mostrato alcun dato catastale. La cartografia di base si adatta al tema Chiaro/Scuro; i marcatori hanno dimensione proporzionale all'investimento e stato codificato con colore, contorno e etichetta testuale (con interventi selezionati, selezionati ed esclusi, solo esclusi, non valutato). A destra sono presenti la ricerca, l'elenco accessibile degli edifici con lo stato e il pannello di dettaglio dell'edificio selezionato. La legenda e l'attribuzione cartografica sono sempre visibili.
 
 Collegamenti principali: \RFref{rf:mappa}, \RFref{rf:provenienza}; UC-02; US-02, US-17.
 
@@ -105,7 +105,7 @@ Collegamenti principali: \RFref{rf:mappa}, \RFref{rf:provenienza}; UC-02; US-02,
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.95\linewidth]{img/sensibilita.png}
-    \caption{MU-Fig.9 --- Analisi di sensibilità: parametri, candidati, nota metodologica e sintesi.}
+    \caption{MU-Fig.9 --- Analisi di sensibilità: parametri, candidati, nota metodologica e sintesi (schermata reale del frontend finale, dati sintetici demo, 2 gennaio 2027).}
     \label{fig:sensibilita}
 \end{figure}
 
@@ -117,32 +117,50 @@ Collegamenti principali: \RFref{rf:sensibilita}; UC-12; US-13.
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.95\linewidth]{img/import.png}
-    \caption{MU-Fig.10 --- Importazione CSV in tre passi: contenuto, validazione e import.}
+    \caption{MU-Fig.10 --- Importazione CSV dei soli edifici in tre passi: contenuto, validazione e import (schermata reale del frontend finale, dati sintetici demo, 2 gennaio 2027).}
     \label{fig:import}
 \end{figure}
 
-La Figura~\ref{fig:import} mostra la pagina di importazione, organizzata in tre passi (Contenuto, Validazione, Import). Sono presenti il formato richiesto, l'area per incollare o trascinare il CSV, il comando per caricare un esempio, la validazione a secco, l'anteprima delle righe valide e di quelle scartate con le motivazioni, l'importazione dei soli record validi e la riconciliazione finale degli scarti.
+La Figura~\ref{fig:import} mostra la pagina di importazione, organizzata in tre passi (Contenuto, Validazione, Import). Sono presenti il formato richiesto, l'area per incollare o trascinare il CSV, il comando per caricare un esempio, la validazione a secco, l'anteprima delle righe valide e di quelle scartate con le motivazioni e la riconciliazione finale degli scarti. L'importazione riguarda i soli edifici e la conferma richiede il token amministratore: il dataset è salvato, nominato e attivabile in transazione, con provenienza dichiarata; i dati reali sono rifiutati senza autorizzazione (issue \#35 aperta) ed è possibile tornare al dataset demo.
 
 Collegamenti principali: \RFref{rf:import_csv}, \RFref{rf:provenienza}; UC-04; US-04, US-17.
+
+
+\subsection{Assistente AI}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{img/assistente-ai.png}
+    \caption{MU-Fig.11 --- Assistente AI conversazionale in sezione dedicata (schermata reale del frontend finale, dati sintetici demo, 2 gennaio 2027).}
+    \label{fig:assistente-ai}
+\end{figure}
+
+La Figura~\ref{fig:assistente-ai} mostra la sezione 10, Assistente AI: una chat conversazionale con instradamento delle richieste per intento. L'Assistente propone parametri di scenario e spiega un risultato a partire dallo snapshot del run; in assenza di provider esterno o in caso di errore ricade sul motore a regole (fallback) e le chiamate sono soggette a rate limit. Non scrive mai dati e la proposta non viene mai applicata senza il consenso esplicito dell'utente.
+
+Collegamenti principali: \RFref{rf:ai_proposta}, \RFref{rf:ai_approvazione}; UC-13, UC-14; US-14, US-15.
+
+\subsection{Impostazioni AI}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{img/impostazioni-ai.png}
+    \caption{MU-Fig.12 --- Impostazioni AI: provider e chiavi lato server protette da token amministratore (schermata reale del frontend finale, dati sintetici demo, 2 gennaio 2027).}
+    \label{fig:impostazioni-ai}
+\end{figure}
+
+La Figura~\ref{fig:impostazioni-ai} mostra la sezione 11, Impostazioni AI, nel gruppo Amministrazione: più provider configurabili, con chiavi conservate lato server e scritture protette da token amministratore (\texttt{X-Admin-Token}); senza token configurato le scritture sono disabilitate. Non esiste login utente né gestione dei ruoli (issue \#23 aperta).
+
+Collegamenti principali: \RFref{rf:ai_proposta}; \RNFref{rnf:ai_isolamento}; UC-13; US-14.
 
 \subsection{Responsività e adattamento}
 \begin{figure}[H]
     \centering
-    \begin{minipage}[c]{0.30\linewidth}
-        \centering
-        \includegraphics[width=\linewidth]{img/dashboard-mobile.png}
-    \end{minipage}\hfill
-    \begin{minipage}[c]{0.66\linewidth}
-        \centering
-        \includegraphics[width=\linewidth]{img/risultato-laptop.png}
-    \end{minipage}
-    \caption{MU-Fig.11 --- Adattamento del layout: dashboard su viewport mobile (sinistra) e dossier su schermo laptop (destra).}
+    \includegraphics[width=0.38\linewidth]{img/dashboard-mobile.png}
+    \caption{MU-Fig.13 --- Adattamento del layout: dashboard su viewport mobile (schermata reale del frontend finale, dati sintetici demo, 2 gennaio 2027).}
     \label{fig:responsive}
 \end{figure}
 
-La Figura~\ref{fig:responsive} mostra l'adattamento del layout. Su viewport ridotti l'indice laterale diventa una navigazione orizzontale scorrevole, le etichette secondarie della fascia di stato e il timbro demo vengono nascosti, mentre il contenuto resta leggibile; il piè di pagina di provenienza continua a essere disponibile. Su schermi ampi il dossier mantiene la struttura a due colonne con la tabella degli interventi e i pannelli di budget e allocazione. Il layout è progettato per viewport da 320 a 1920 pixel e non comprime le tabelle, che scorrono orizzontalmente quando necessario.
+La Figura~\ref{fig:responsive} mostra l'adattamento del layout. Su viewport ridotti l'indice laterale diventa una navigazione orizzontale scorrevole, le etichette secondarie della fascia di stato e il timbro demo vengono nascosti, mentre il contenuto resta leggibile; il piè di pagina di provenienza continua a essere disponibile. Su schermi ampi, come nelle schermate precedenti, il dossier mantiene la struttura a due colonne con la tabella degli interventi e i pannelli di budget e allocazione. Il layout è progettato per viewport da 320 a 1920 pixel e non comprime le tabelle, che scorrono orizzontalmente quando necessario.
 
 Collegamenti principali: \RFref{rf:risultati}, \RFref{rf:mappa}, \RFref{rf:tema}; \RNFref{rnf:compatibilita}; US-01, US-08, US-16.
 
 \subsection{Nota sugli scostamenti rispetto alla baseline}
-Alcune tavole grafiche e composizioni visuali mostrano scelte di prototipo che saranno allineate o motivate nel D2: i vincoli dello scenario demo sono precaricati e mostrati in sola lettura (la modifica puntuale è prevista da \RFref{rf:vincoli_scenario}); l'importazione riguarda attualmente i soli edifici (\RFref{rf:import_csv}); il registro delle esecuzioni nella dashboard mostra un sottoinsieme dei dati di audit, mentre il dettaglio completo è disponibile nel dossier e tramite le API (\RFref{rf:storico}); la scelta del registro è persistita localmente e non è sincronizzata tra dispositivi. Queste differenze non modificano i requisiti della baseline: sono annotate per consentire la verifica nel D2.
+Le schermate sono reali e i limiti residui sono dichiarati: incompatibilità e prerequisiti sono definibili solo via API e in interfaccia sono in sola lettura, mentre inclusione/esclusione forzata è impostabile per candidato (\RFref{rf:vincoli_scenario}); l'importazione riguarda i soli edifici, con conferma protetta da token amministratore e dati reali rifiutati senza autorizzazione, issue \#35 aperta (\RFref{rf:import_csv}); non esiste login utente né gestione dei ruoli, issue \#23 aperta, e senza token configurato le scritture sono disabilitate; lo snapshot del run è completo (\texttt{snapshotId} = \texttt{scenarioId@catalogRevision}, candidati serializzati, revisione del catalogo memorizzata); la specifica OpenAPI versionata \texttt{oas3.yaml} (29 operazioni, 25 percorsi) descrive le API, con interfaccia interattiva Swagger disabilitata nel profilo demo pubblico; la scelta del tema Chiaro/Scuro è persistita localmente e non è sincronizzata tra dispositivi.
